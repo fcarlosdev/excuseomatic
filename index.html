@@ -11,8 +11,27 @@
 
     <div id="excuse-display">Click "Generate excuse" to get your career-saving excuse.</div>
 
-    <button id="generate-btn" onclick="generateExcuse()">Generate excuse</button>
+    <button id="generate-btn">Generate excuse</button>
 
-    <script src="script.js"></script>
+    <script type="module">
+        import { getRandomExcuse } from './script.js';
+
+        const excuseDisplay = document.getElementById('excuse-display');
+        const generateBtn = document.getElementById('generate-btn');
+
+        function generateExcuse() {
+            generateBtn.disabled = true;
+            generateBtn.textContent = 'Generating...';
+
+            setTimeout(() => {
+                const randomExcuse = getRandomExcuse();
+                excuseDisplay.textContent = randomExcuse;
+                generateBtn.disabled = false;
+                generateBtn.textContent = 'Generate excuse';
+            }, 400);
+        }
+
+        generateBtn.addEventListener('click', generateExcuse);
+    </script>
 </body>
 </html>

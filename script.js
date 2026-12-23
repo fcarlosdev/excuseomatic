@@ -16,21 +16,8 @@ const excuses = [
     "My alarm clock and I had a disagreement this morning."
 ];
 
-const excuseDisplay = document.getElementById('excuse-display');
-const generateBtn = document.getElementById('generate-btn');
-
-function generateExcuse() {
-    generateBtn.disabled = true;
-    generateBtn.textContent = 'Generating...';
-
-    setTimeout(() => {
-        const randomIndex = Math.floor(Math.random() * excuses.length);
-        const randomExcuse = excuses[randomIndex];
-
-        excuseDisplay.classList.remove('empty');
-        excuseDisplay.textContent = randomExcuse;
-
-        generateBtn.disabled = false;
-        generateBtn.textContent = 'Generate excuse';
-    }, 400);
+function getRandomExcuse() {
+    return excuses[Math.floor(Math.random() * excuses.length)];
 }
+
+export { excuses, getRandomExcuse };

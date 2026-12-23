@@ -1,0 +1,9 @@
+{
+  "name": "execuse-o-matic",
+  "version": "1.0.0",
+  "description": "A simple excuse generator application",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
