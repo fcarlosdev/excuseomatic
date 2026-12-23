@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Execuse-O-Matic</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            color: #4a4a4a;
+        }
+
+        .port {
+            font-size: 1rem;
+            color: #666;
+            font-weight: normal;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            margin-bottom: 32px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .excuse-display {
+            min-height: 120px;
+            margin-bottom: 32px;
+            padding: 24px;
+            background: #f8f9fa;
+            border-left: 5px solid #764ba2;
+            border-radius: 8px;
+            font-size: 1.25rem;
+            font-style: italic;
+            color: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: left;
+        }
+
+        .excuse-display.empty {
+            color: #999;
+            font-style: normal;
+        }
+
+        button {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            Execuse-O-Matic
+            <span class="port" id="port-display"></span>
+        </h1>
+        <h2>Your carrer saving execuse machine text</h2>
+
+        <div class="excuse-display empty" id="excuse-display">
+            Click "Generate excuse" to get your career-saving excuse.
+        </div>
+
+        <button id="generate-btn" onclick="generateExcuse()">Generate excuse</button>
+    </div>
+
+    <script>
+        const excuses = [
+            "My dog ate my homework... and my laptop... and my calendar.",
+            "I was stuck in a time loop and couldn't escape until now.",
+            "The Wi-Fi signal was abducted by aliens.",
+            "I accidentally joined a silent meditation retreat for three days.",
+            "My calendar thought I was on vacation in the 18th century.",
+            "A squirrel chewed through my power cable.",
+            "I was busy negotiating peace between two rival pigeons.",
+            "The coffee machine rebellion delayed me by several hours.",
+            "My timezone is currently experiencing a leap year from 2024.",
+            "I was trapped in an elevator with a very chatty mime.",
+            "My computer decided to update itself during the meeting.",
+            "I was helping a lost tourist find the nearest library.",
+            "The power went out because of a very dramatic thunderstorm.",
+            "I was stuck in a meeting about how to have fewer meetings.",
+            "My alarm clock and I had a disagreement this morning."
+        ];
+
+        const portDisplay = document.getElementById('port-display');
+        const excuseDisplay = document.getElementById('excuse-display');
+        const generateBtn = document.getElementById('generate-btn');
+
+        // Show the port where the server is running
+        const port = window.location.port;
+        if (port) {
+            portDisplay.textContent = ` (Port ${port})`;
+        } else {
+            portDisplay.textContent = ' (running on file:// or default port)';
+        }
+
+        function generateExcuse() {
+            generateBtn.disabled = true;
+            generateBtn.textContent = 'Generating...';
+
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * excuses.length);
+                const randomExcuse = excuses[randomIndex];
+
+                excuseDisplay.classList.remove('empty');
+                excuseDisplay.textContent = randomExcuse;
+
+                generateBtn.disabled = false;
+                generateBtn.textContent = 'Generate excuse';
+            }, 400);
+        }
+    </script>
+</body>
+</html>
