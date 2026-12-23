@@ -20,4 +20,27 @@ function getRandomExcuse() {
     return excuses[Math.floor(Math.random() * excuses.length)];
 }
 
-export { excuses, getRandomExcuse };
+function generateExcuse() {
+    const btn = document.getElementById('generate-btn');
+    const display = document.getElementById('excuse-display');
+
+    btn.disabled = true;
+    btn.textContent = 'Generating...';
+
+    setTimeout(() => {
+        display.textContent = getRandomExcuse();
+        btn.disabled = false;
+        btn.textContent = 'Generate excuse';
+    }, 400);
+}
+
+// Attach to window for browser usage (regular <script> tag)
+if (typeof window !== 'undefined') {
+    window.getRandomExcuse = getRandomExcuse;
+    window.generateExcuse = generateExcuse;
+}
+
+// Export for node:test (CommonJS)
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { excuses, getRandomExcuse, generateExcuse };
+}

@@ -1,6 +1,6 @@
-import { test } from 'node:test';
-import assert from 'node:assert';
-import { excuses, getRandomExcuse } from './script.js';
+const { test } = require('node:test');
+const assert = require('node:assert');
+const { excuses, getRandomExcuse } = require('./script.js');
 
 test('excuses is a non-empty array', () => {
     assert.ok(Array.isArray(excuses));
