@@ -14,7 +14,6 @@ const excuses = [
     "The power went out because of a very dramatic thunderstorm.",
     "I was stuck in a meeting about how to have fewer meetings.",
     "My alarm clock and I had a disagreement this morning."
-    "Error sentence"
 ];
 
 function getRandomExcuse() {
