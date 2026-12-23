@@ -16,17 +16,8 @@ const excuses = [
     "My alarm clock and I had a disagreement this morning."
 ];
 
-const portDisplay = document.getElementById('port-display');
 const excuseDisplay = document.getElementById('excuse-display');
 const generateBtn = document.getElementById('generate-btn');
-
-// Show the port where the server is running
-const port = window.location.port;
-if (port) {
-    portDisplay.textContent = ` (Port ${port})`;
-} else {
-    portDisplay.textContent = ' (running on file:// or default port)';
-}
 
 function generateExcuse() {
     generateBtn.disabled = true;
